@@ -32,51 +32,79 @@ cd circular-housing-renewal-inflation
 
 ### Dependencies
 
-```bash
 The pipeline is divided into Core Analytics (fast, offline) and Geospatial Validation (requires internet and spatial libraries).
-1. Core Analytics (Base Environment)
-Bash
+
+#### Core Analytics (Base Environment)
+
+```bash
 pip install numpy scipy pandas matplotlib pyyaml
-2. Geospatial Validation (Conda Environment Recommended)
+```
+
+#### Geospatial Validation (Conda Environment Recommended)
+
+```bash
 conda env create -f environment.yml
 conda activate ual_istanbul
-Run the Pipelines
-Execute Core Analytics & Figure Generation:
-Bash
+```
+
+### Run the Pipelines
+
+Execute Core Analytics and Figure Generation:
+
+```bash
 python appendix_controls_v2.py
 python generate_all_figures.py
-Execute Live Geospatial Calibration:
-python run_ual_validation.py
-All outputs map to the outputs/tables/ and outputs/figures/ directories.
 ```
+
+Execute Live Geospatial Calibration:
+
+```bash
+python run_ual_validation.py
+```
+
+All outputs map to the `outputs/tables/` and `outputs/figures/` directories.
 
 ## 📁 Repository Structure
 
-File / Directory	Purpose
-appendix_controls_v2.py	Master script — Complete 8-module reproducible core pipeline and verification suite (CHK-1 to CHK-7).
-run_ual_validation.py	Geospatial script — Live empirical extraction using VoxCity, GBMI, and OSMnx.
-generate_all_figures.py	Plotting script — Renders 300-dpi publication-ready graphics.
-config/study_spec.yaml	Single source of truth for all design decisions, inputs, and accounting parameters.
-data/	Stores published macroeconomic series and grid emission vectors.
-outputs/	Auto-generated target directory for all CSV tables, logs, and figures.
+| File / Directory | Purpose |
+|------------------|---------|
+| `appendix_controls_v2.py` | Master script: complete 8-module reproducible core pipeline and verification suite (CHK-1 to CHK-7). |
+| `run_ual_validation.py` | Geospatial script for live empirical extraction using VoxCity, GBMI, and OSMnx. |
+| `generate_all_figures.py` | Plotting script that renders 300-dpi publication-ready graphics. |
+| `config/study_spec.yaml` | Single source of truth for design decisions, inputs, and accounting parameters. |
+| `data/` | Published macroeconomic series and grid emission vectors. |
+| `outputs/` | Auto-generated target directory for CSV tables, logs, and figures. |
 
 ## 🔧 Methodological Approach
 
-### 1. **Stochastic Price-Path Generation (O–U Process)**
+### 1. Stochastic Price-Path Generation (O–U Process)
 
 Real annual escalation rates for virgin materials, salvaged components, and energy tariffs evolve as correlated continuous-time mean-reverting diffusion processes. In the 40,000-draw Monte Carlo simulation, rates update via exact discrete annual recursion following a two-year tender price lock-in:
 
-r_m(t) = μ_m + exp(-θ_m)[r_m(t-1) - μ_m] + ε_m(t)
+$$
+r_m(t) = \mu_m + e^{-\theta_m}\left[r_m(t-1) - \mu_m\right] + \varepsilon_m(t)
+$$
 
-where ε_m(t) ~ N(0, [σ_m² / 2θ_m][1 - exp(-2θ_m)])
+where
 
-### 2. **Whole-Life Carbon (Boundary S)**
+$$
+\varepsilon_m(t) \sim \mathcal{N}\left(0, \frac{\sigma_m^2}{2\theta_m}\left[1 - e^{-2\theta_m}\right]\right)
+$$
+
+### 2. Whole-Life Carbon (Boundary S)
 
 The primary physical ledger sums undiscounted emissions across upfront embodied modules (A1–A5), 30-year replacements (B4), and 30-year operational energy (B6). Monetized carbon at $75/tCO₂e applies study-specific discounting exclusively to monetary present values. Year-60 demolition and beyond-boundary reuse credits are sequestered into a separate embodied-only reconciliation memorandum.
-3. Chance-Constrained Portfolio Selection
-The municipal agency selects a non-empty subset S from 15 candidate portfolios subject to a probabilistic reliability constraint under lognormal cost uncertainty (CV=3.0%):
-P[Cost(S) ≤ B_max] = Φ( [ln(B_max / μ_Cost(S)) + 0.5 σ_log²] / σ_log ) ≥ 0.950
-4. Open Geospatial Validation
+### 3. Chance-Constrained Portfolio Selection
+
+The municipal agency selects a non-empty subset $S$ from 15 candidate portfolios subject to a probabilistic reliability constraint under lognormal cost uncertainty (CV = 3.0%):
+
+$$
+\Pr\left[\operatorname{Cost}(S) \le B_{\max}\right]
+= \Phi\left(\frac{\ln\left(B_{\max}/\mu_{\operatorname{Cost}(S)}\right) + 0.5\sigma_{\log}^2}{\sigma_{\log}}\right)
+\ge 0.950
+$$
+
+### 4. Open Geospatial Validation
 To ensure the 80.0 m²/unit stylized archetype matches empirical urban form, the run_ual_validation.py script queries 3D footprints across four Istanbul Law No. 6306 districts, establishing empirical envelope distributions and testing multi-site framework bundling against drivable arterial road distances (OSMnx).
 
 ## 📊 Key Features
@@ -153,7 +181,7 @@ All inferences remain **strictly bounded to the calibrated simulation architectu
 If you utilize this pipeline or framework, please cite the associated manuscript:
 
 ```bibtex
-@article{aghili_2026,
+@article{aghili_aygormez_2026,
   author = {Aghili, Seyedarash and Aygörmez, Yurdakul},
   title = {Circular Housing Renewal under Inflation: Cost Risk, Carbon Attribution, and Grant Portfolios},
   year = {2026},
