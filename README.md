@@ -153,7 +153,7 @@ All inferences remain **strictly bounded to the calibrated simulation architectu
 If you utilize this pipeline or framework, please cite the associated manuscript:
 
 ```bibtex
-@article{aghili_2026,
+@article{aghili_aygormez_2026,
   author = {Aghili, Seyedarash and Aygörmez, Yurdakul},
   title = {Circular Housing Renewal under Inflation: Cost Risk, Carbon Attribution, and Grant Portfolios},
   year = {2026},
