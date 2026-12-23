@@ -1,9 +1,3 @@
-"""
-appendix_controls_v2.py
-Complete 8-Module Calculation Pipeline & Automated Verification Suite (CHK-1..7, K0..K13)
-Target Journal: ASCE Journal of Urban Planning and Development (JUPDD)
-"""
-
 import itertools
 import json
 import math
