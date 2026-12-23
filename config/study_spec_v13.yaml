@@ -1,0 +1,20 @@
+run_metadata:
+  run_id: "JCEM-2026-CONTRACTUAL-RISK-ALLOCATION-v13"
+  seed: 20260410
+  n_draws: 40000
+accounting:
+  price_base: "CSIDB_2022_3 (effective 2022-07-01)"
+  class_iiib_try_per_m2: 4650.00
+  fx_try_per_usd: 16.7155
+  horizon_years: 30
+  r_real: 0.03
+  lock_in_years: 2
+  surety_rate_annual: 0.01
+  surety_avg_exposure_factor: 0.50
+contract_filters:
+  C0_Owner: "100% owner-borne real escalation"
+  C1_Collar: "±3.0% real deadband; 50/50 sharing beyond deadband (FIDIC 13.8 / NEC4 X1 lifecycle collar)"
+  C1_Asym_Up: "One-sided upward +3.0% deadband; 50/50 sharing above +3.0%"
+  C1_5yr_DLP: "C1 collar restricted to Years 1-5 construction/defect-liability period"
+  C2_PBM_2.5: "One-sided PBM ceiling at +2.5%/yr real escalation"
+  C2_Cap_2.0: "Symmetric ±2.0% hard collar (alpha = 1.0)"
