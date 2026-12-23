@@ -35,14 +35,18 @@ cd circular-housing-renewal-inflation
 ```bash
 The pipeline is divided into Core Analytics (fast, offline) and Geospatial Validation (requires internet and spatial libraries).
 1. Core Analytics (Base Environment)
-Bash
+```
+```bash
 pip install numpy scipy pandas matplotlib pyyaml
+```
+```bash
 2. Geospatial Validation (Conda Environment Recommended)
 conda env create -f environment.yml
 conda activate ual_istanbul
 Run the Pipelines
 Execute Core Analytics & Figure Generation:
-Bash
+```
+```bash
 python appendix_controls_v2.py
 python generate_all_figures.py
 Execute Live Geospatial Calibration:
