@@ -1,6 +1,5 @@
 """
 run_ual_validation.py
-Final Reproducible Geospatial Validation Pipeline for ASCE JUPDD Submission
 (Windows Thread-Safe + Multi-Mirror Overpass Failover & Caching)
 """
 
