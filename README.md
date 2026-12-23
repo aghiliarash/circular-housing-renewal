@@ -73,10 +73,14 @@ where ε_m(t) ~ N(0, [σ_m² / 2θ_m][1 - exp(-2θ_m)])
 ### 2. **Whole-Life Carbon (Boundary S)**
 
 The primary physical ledger sums undiscounted emissions across upfront embodied modules (A1–A5), 30-year replacements (B4), and 30-year operational energy (B6). Monetized carbon at $75/tCO₂e applies study-specific discounting exclusively to monetary present values. Year-60 demolition and beyond-boundary reuse credits are sequestered into a separate embodied-only reconciliation memorandum.
-3. Chance-Constrained Portfolio Selection
+
+### 3. Chance-Constrained Portfolio Selection
+
 The municipal agency selects a non-empty subset S from 15 candidate portfolios subject to a probabilistic reliability constraint under lognormal cost uncertainty (CV=3.0%):
 P[Cost(S) ≤ B_max] = Φ( [ln(B_max / μ_Cost(S)) + 0.5 σ_log²] / σ_log ) ≥ 0.950
-4. Open Geospatial Validation
+
+### 4. Open Geospatial Validation
+
 To ensure the 80.0 m²/unit stylized archetype matches empirical urban form, the run_ual_validation.py script queries 3D footprints across four Istanbul Law No. 6306 districts, establishing empirical envelope distributions and testing multi-site framework bundling against drivable arterial road distances (OSMnx).
 
 ## 📊 Key Features
