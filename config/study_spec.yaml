@@ -1,6 +1,6 @@
 run_metadata:
-  run_id: "JUPDD-2026-LAW6306-FINAL"
-  target_journal: "ASCE Journal of Urban Planning and Development"
+  run_id: ""
+  target_journal: ""
   seed: 20260410
   n_draws: 40000
 
