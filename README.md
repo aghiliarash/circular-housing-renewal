@@ -71,5 +71,9 @@ python scripts/premium_and_carbon_tests.py
 | Fig. S5 | `Fig5_Tufte_Vertical_Pareto_v13` |
 | Fig. S6 | `Fig7_Tufte_Vertical_US_Germany_v13` |
 
+## Citation
+
+Aghili, S., & Aygörmez, Y. (2026). *Contractual Allocation of Lifecycle Escalation Risk in Circular Structural Retrofit of Housing*. Zenodo. https://doi.org/10.5281/zenodo.25577377
+
 ## License
 MIT License.
